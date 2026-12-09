@@ -2,10 +2,6 @@
 ### Fine-tuning a model to classified Buddhism sculpture by its origin
 #### Author: Petra Chuenarrom
 
----
-#### Check-in 1
----
-
 ## About the Project
 
 Classifying the newly found archeological artifacts usually required experts which will be precise but take times. This project aimed to shorten the time in making a primary classification using the existed data with accurate classification. Though we believe the classification from experts will always be needed, this could not only shorten time but assisted the research team in reaching out to the experts of a specific area easier with model's primary classification
@@ -85,10 +81,6 @@ After gathering all data and filter them to only Buddhism related data and remov
 - Influences of Culture
   - Example: Sculpture found in Thailand that are from around 3rd Century could be heavily influence by India or imported from India before they developed into their own art style. Influences of art styles can make misclassification happened.
 
----
-#### Check-in 2
----
-
 The model is currently using CNN Resnet-50 and fine-tuning it using our own dataset. In splitting dataset, we split each classes to ensure that every classes will have data for training, validating, and testing. The split distribution is as follows
 
 |Origin |train  |val  |test|
@@ -135,10 +127,6 @@ and the accuracy percentage across each classes are as follows
     - Improving Image cropping to have less outline being significant. 
 - Speed
   - Currently CNN is taking about 1 hour to train on CPU, we will try to use Faster-CNN for check-in 3
-
----
-#### Check-in 3
----
 
 For this check-in, we did some changes into the dataset and compare the efficiency to the previous part. First, background changing, this will drive the model to relied less on certain background that could potentially be a pattern across regions. Another is to classified artifacts into a group of posture first then make prediction. This was to eliminate the model predicting on certain posture that could be popular in one region rather than the art styles. The result are as follows. 
 
