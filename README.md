@@ -2,7 +2,7 @@
 ### Fine-tuning a model to classified Buddhism sculpture by its origin
 #### Author: Petra Chuenarrom
 
-## About the Project
+# About the Project
 
 Classifying the newly found archeological artifacts usually required experts which will be precise but take times. This project aimed to shorten the time in making a primary classification using the existed data with accurate classification. Though we believe the classification from experts will always be needed, this could not only shorten time but assisted the research team in reaching out to the experts of a specific area easier with model's primary classification
 
@@ -14,7 +14,6 @@ A multi-class image classification. The model will fine-tuning a pre-trained mod
 
 **The success criteria are as follow**
 - 75% success rate in classified the test set into the correct group.
-  - This target might get adjusted after baseline test to be more realistic if needed. However, we aimed for the success rate to be more than 50%
 - 50% success rate for each classification group individually.
   - There are some rare classes of Buddhism sculpture, such as sculpture from older civilization where we have less amount of artifacts. These classification of image into this class can be extremely misclassified but still not contribute a lot to the overall unsuccessful rate of entire dataset. So, we also set success expectation onto individual groups.
 - There are patterns in errors
@@ -25,7 +24,7 @@ A multi-class image classification. The model will fine-tuning a pre-trained mod
 - Data used for training and testing will only be from the online collection of museums and research centers. The classification will only covered Buddhism in South Asia, East Asia, and Southeast Asia due to the inadequate amount of data from other regions.
 - The project aimed to only classified by the region with no regards to the period. Sculptures from two historic civilizations will be classified as the same class if the present-day region is the same place.
 
-## Dataset
+# Dataset
 
 ### Dataset sources
 
@@ -74,14 +73,11 @@ After gathering all data and filter them to only Buddhism related data and remov
 - Majority of dataset are artifacts in collection of museums in the United States or Europe which may favor a certain style more. For example, there will be more gold, decorated, undamaged sculptures than plain wooden ones. We can seek more balance in styles via sourcing from collection in Asia but there are also difference in image quality which can cause another bias as well.
 - As we have noted in the previous section, some of the artifacts have ambiguity on its origin. As many of them have been sold through several hands, some are illegally, there existed cases where the museum or collection can not be certain of the origin
 
-#### Failure Modes
+---
 
-- The model can classified not based on the art styles but on the materials, which is not the main goal for this project
-  - Example: During the 13th Century, in area of present-day Thailand and Cambodia, it is common for Buddhist sculpture to be made of sandstone. The model might classified these correctly but with the wrong reason. Then, if we input the sandstone sculpture from China, the model could classified its origin as Thailand. 
-- Influences of Culture
-  - Example: Sculpture found in Thailand that are from around 3rd Century could be heavily influence by India or imported from India before they developed into their own art style. Influences of art styles can make misclassification happened.
+# Method & Result
 
-The model is currently using CNN Resnet-50 and fine-tuning it using our own dataset. In splitting dataset, we split each classes to ensure that every classes will have data for training, validating, and testing. The split distribution is as follows
+The model is using CNN Resnet-50 and fine-tuning it using our own dataset. In splitting dataset, we split each classes to ensure that every classes will have data for training, validating, and testing. The split distribution is as follows
 
 |Origin |train  |val  |test|
 |--- |---  |---  |---|      
@@ -96,25 +92,116 @@ The model is currently using CNN Resnet-50 and fine-tuning it using our own data
 |Nepal       |37  |12   |14|
 |Cambodia    |21 |7   |8|
 
-## Current Result
+--- 
 
-As mentioned, we want to have a success rate of at least 75% overall and at least 50% of each group. Currently, the success rate overall is 70.78%
+The goal of this project is to also develop a method that could increase the accuracy of the model, we also performed diffrent methods to find the best possible one. The methods are as follows
+
+1. Using original images for training
+2. Using images that have went through background removal process
+3. Classified images by their posture before training. 
+
+---
+### Using Original Images
+
+#### Result
+
+The success rate overall is 70.78%
 and the accuracy percentage across each classes are as follows
 
-|class  |      precision|
+|class  |      F1 Score|
 |---|---|
-|Cambodia \*     |0.17|
-|China         |0.81|
-|Gandhara     |0.63|
-|India          |0.50|
-|Indonesia        |0.54|
-|Japan    |0.67|
-|Myanmar    |0.91|
-|Nepal \*       |0.00|
-|Thailand     |0.61|
-|Tibet \*        |0.45|
+|Cambodia    |0.14|
+|China         |0.83|
+|Gandhara     |0.65|
+|India          |0.52|
+|Indonesia        |0.62|
+|Japan    |0.59|
+|Myanmar    |0.87|
+|Nepal        |0.00|
+|Thailand     |0.58|
+|Tibet        |0.51|
 
-\* is classes that fail precision expectation
+---
+
+### Background Removal
+
+This method was performed with the idea that artifacts from a collection such as Tibet Museum are images that was taken with the same background and all images are sculpture from one origin. This means the model can use background as a reasonings behind classification. Therefore, we neutralized bacground to improve the model.
+
+#### Result
+
+The overall accuracy dropped to 69.27% which means the background has been helping in the first method. For each classes, there are classes that improve despite the overall accuracy decrease. The F1 score are as follows
+
+|class  |      F1 Score|
+|---|---|
+|Cambodia    |0.33|
+|China         |0.83|
+|Gandhara     |0.58|
+|India          |0.36|
+|Indonesia        |0.67|
+|Japan    |0.61|
+|Myanmar    |0.85|
+|Nepal        |0.27|
+|Thailand     |0.51|
+|Tibet        |0.50|
+
+---
+
+### Training separately with posture
+
+In this one, we are only looking at the sitting and standing sculptures. Then, only observed the result for Chinese and Myanmar sculptures due to the lack of data for other classes. 
+
+#### Result
+
+**Chinese Sculptures**
+
+|posture  |      F1 Score|
+|---|---|
+|All Posture    |0.83|
+|Sit    |0.73|
+|Stand    |0.77|
+
+
+**Burmese Sculptures**
+
+|posture  |      F1 Score|
+|---|---|
+|All Posture    |0.85|
+|Sit    |0.70|
+|Stand    |0.86|
+
+We can see that the accuracy dropped when we grouped by the posture first for both classes. However, with the drop in number of data, we also can't conclude about the efficiency of this method and more dataset will be required. 
+
+---
+
+# Failure Analysis
+
+
+
+---
+
+# Demo
+
+![Demo Video](/demo.mp4)
+
+---
+
+# Limitation
+
+---
+
+# Future Works
+
+
+
+
+
+
+
+
+
+
+
+
 
 ## Failure Analysis
 
