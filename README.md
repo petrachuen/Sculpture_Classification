@@ -97,7 +97,9 @@ The model is using CNN Resnet-50 and fine-tuning it using our own dataset. In sp
 The goal of this project is to also develop a method that could increase the accuracy of the model, we also performed diffrent methods to find the best possible one. The methods are as follows
 
 1. Using original images for training
-2. Using images that have went through background removal process
+2. Using images that have went through
+https://github.com/user-attachments/assets/9a684a84-e2e4-4144-8615-5a6c92edf1b1
+background removal process
 3. Classified images by their posture before training. 
 
 ---
@@ -177,7 +179,7 @@ We can see that the accuracy dropped when we grouped by the posture first for bo
 
 # Demo
 
-![Demo Video](/demo.mp4)
+![Demo Video](demo.mp4)
 
 ---
 
