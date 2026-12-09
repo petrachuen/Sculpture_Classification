@@ -127,6 +127,8 @@ and the accuracy percentage across each classes are as follows
 
 This method was performed with the idea that artifacts from a collection such as Tibet Museum are images that was taken with the same background and all images are sculpture from one origin. This means the model can use background as a reasonings behind classification. Therefore, we neutralized bacground to improve the model.
 
+To do this, we remove the background from all images using `rembg` library which creating `.png` files for every images.
+
 #### Result
 
 The overall accuracy dropped to 69.27% which means the background has been helping in the first method. For each classes, there are classes that improve despite the overall accuracy decrease. The F1 score are as follows
@@ -148,7 +150,7 @@ The overall accuracy dropped to 69.27% which means the background has been helpi
 
 ### Training separately with posture
 
-In this one, we are only looking at the sitting and standing sculptures. Then, only observed the result for Chinese and Myanmar sculptures due to the lack of data for other classes. 
+In this one, we are training each sculpture posture separately. Then, only observed the result for Chinese and Myanmar sculptures due to the lack of data for other classes. After classify by posture group, only two groups are large enough to porceed with training: sitting figures (744 items), and standing figures (527 items)
 
 #### Result
 
@@ -173,12 +175,6 @@ We can see that the accuracy dropped when we grouped by the posture first for bo
 
 ---
 
-# Failure Analysis
-
-
-
----
-
 # Demo
 
 ![Demo Video](/demo.mp4)
@@ -187,70 +183,17 @@ We can see that the accuracy dropped when we grouped by the posture first for bo
 
 # Limitation
 
+- Data Amount
+  - At the current state of less than 2,000 images in total, the efficiency and accuracy of the model can still be improve with the increase of data amount. 
+- Cultural Influence among regions
+  - Among countries in Asia, there are cultural influences across regions throughout time. For example, the spread of Ghandara sculpture in Southeast Asia, or Chinese influence within east asia. There can be a blur line between classes which limit the accuracy of the classification
+
 ---
 
 # Future Works
 
+- Properly define ```Origin```
+  - As mentioned, the cultural influence and the relocation of sculpture result in the ambiguous classificaciton. Therefore, we need to define ```origin``` better, whether it's art style origin, the constructing location, or the current location. This would need consultation with the experts to improve.
 
-
-
-
-
-
-
-
-
-
-
-
-## Failure Analysis
-
-- Shape-focus
-  - Currently the model is focusing on the outline shape more than the details. Thus, sculpture with similar outline shape get misclassified despite a strong difference in other details
-  - Example: These two Thai sculpture has a more round-shape face (period-specific style), which is similar to Japanese-style sculpture. It get classified as a Japanese Sculpture.
-    ![Project Screenshot](./FailureExample.png)
-  - Improvement Plan
-    - Having another classification prior to origin classification. This new classification will group sculptures by parts (only head, only body, full sculpture, group sculpture). We hope that this additional classification will make the model able to learn the difference across origin classes better.
-    - Improving Image cropping to have less outline being significant. 
-- Speed
-  - Currently CNN is taking about 1 hour to train on CPU, we will try to use Faster-CNN for check-in 3
-
-For this check-in, we did some changes into the dataset and compare the efficiency to the previous part. First, background changing, this will drive the model to relied less on certain background that could potentially be a pattern across regions. Another is to classified artifacts into a group of posture first then make prediction. This was to eliminate the model predicting on certain posture that could be popular in one region rather than the art styles. The result are as follows. 
-
-#### Background Changing
-We have attempted to remove the background from all images using `rembg` library which creating `.png` files for every images. This was done to ensure that the model are not classifying the background color. 
-
-When only background color have changed, the overall accuracy has dropped to approximately 69%. The following is the current accuracy of each classes. 
-
-|class  |      precision|
-|---|---|
-|Cambodia     |0.30|
-|China         |0.81|
-|Gandhara     |0.61|
-|India          |0.38|
-|Indonesia        |0.62|
-|Japan    |0.68|
-|Myanmar    |0.87|
-|Nepal       |0.38|
-|Thailand     |0.50|
-|Tibet       |0.46|
-
-Although there are classes that the precision improved, there are also classes that the precision dropped. This means that the previous model is using the background as assistant in prediction. Therefore, even though this reduce the accuracy of the models, it show us the method that could lead to the more accurate if we have larger number of data. 
-
----
-#### Specific Posture Grouping
-
-Another changed that we have made was classifying artifacts into group of posture first, then train each group separately. After classify by posture group, only two groups are large enough to porceed with training: sitting figures (744 items), and standing figures (527 items)
-
-In both cases, we only focus on the accuracy of China class since this class is the only class that is large enough for us to relied on the percision.
-
-|Posture  |precision|
-|---|---|
-|Sit     |0.75|
-|Stand  |0.83|
-
-We can see here for the standing, there are small improvement for this class. However, the difference wasn't significant. Thus, the model did not utilize the posture to help with the prediction. 
-
----
-
-From these two changes, we can derived at the better method of training the model which is to remove the background but it is not necessary to classified by posture. 
+- Developing User Interface
+  - The current model is not user-friendly, especially considering that the target users for this model is 
